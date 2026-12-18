@@ -1,56 +1,90 @@
 ---
 import "@/styles/global.css"
+import { getImage } from "astro:assets"
 import { DottedGlowBackground } from "@/components/ui/dotted-glow-background"
 import sabujLogo from "@/assets/logos/sabuj-logo.png"
+import { profiles } from "@/lib/site"
+
+const title = "Sabuj Ghosh — Software Engineer · React, React Native & Next.js"
+const description =
+  "Sabuj Ghosh is a software engineer building fast, polished web and mobile apps with React, React Native, Next.js and TypeScript. Currently at House of EdTech."
 
 const siteUrl = Astro.site ?? Astro.url
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString()
-const ogImageUrl = new URL("/og-image.png", siteUrl).toString()
+const ogImageUrl = new URL("/og-image.jpg", siteUrl).toString()
 
-const personSchema = {
+const [favicon, appleTouchIcon] = await Promise.all([
+  getImage({ src: sabujLogo, width: 48, height: 48, format: "png" }),
+  getImage({ src: sabujLogo, width: 180, height: 180, format: "png" }),
+])
+
+const schema = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Sabuj Ghosh",
-  url: siteUrl.toString(),
-  image: ogImageUrl,
-  jobTitle: "Software Engineer",
-  sameAs: [] as string[],
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}#person`,
+      name: "Sabuj Ghosh",
+      url: siteUrl.toString(),
+      image: new URL(appleTouchIcon.src, siteUrl).toString(),
+      jobTitle: "Software Engineer",
+      description,
+      worksFor: { "@type": "Organization", name: "House of EdTech", url: "https://houseofedtech.in" },
+      knowsAbout: ["TypeScript", "React", "React Native", "Expo", "Next.js", "Astro", "Node.js", "PostgreSQL", "MongoDB", "AWS", "Cloudflare"],
+      sameAs: Object.values(profiles),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}#website`,
+      url: siteUrl.toString(),
+      name: "Sabuj Ghosh",
+      publisher: { "@id": `${siteUrl}#person` },
+      inLanguage: "en",
+    },
+  ],
 }
 ---
 
 <html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="description" content="Make Software Which Feels Fast and Useful" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <meta name="author" content="Sabuj Ghosh" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0a0a0a" />
     <link rel="canonical" href={canonicalUrl} />
-    <meta property="og:type" content="website" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" type="image/png" sizes="48x48" href={favicon.src} />
+    <link rel="apple-touch-icon" href={appleTouchIcon.src} />
+    <meta property="og:type" content="profile" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="Sabuj Ghosh" />
-    <meta property="og:title" content="Sabuj Ghosh — Software Engineer" />
-    <meta property="og:description" content="Make Software Which Feels Fast and Useful" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:secure_url" content={ogImageUrl} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1254" />
-    <meta property="og:image:height" content="1254" />
-    <meta property="og:image:alt" content="Sabuj Ghosh logo" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:url" content={canonicalUrl} />
-    <meta name="twitter:title" content="Sabuj Ghosh — Software Engineer" />
-    <meta name="twitter:description" content="Make Software Which Feels Fast and Useful" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sabuj Ghosh — Software Engineer" />
+    <meta property="profile:first_name" content="Sabuj" />
+    <meta property="profile:last_name" content="Ghosh" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@sabujghosh21" />
+    <meta name="twitter:creator" content="@sabujghosh21" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:image:alt" content="Sabuj Ghosh logo" />
-    <link rel="icon" type="image/png" href={sabujLogo.src} />
+    <meta name="twitter:image:alt" content="Sabuj Ghosh — Software Engineer" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
-    <title>Sabuj Ghosh — Software Engineer</title>
-    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} is:inline />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
   </head>
   <body class="relative bg-background text-foreground">
     <div class="pointer-events-none fixed inset-0 -z-10" aria-hidden="true">

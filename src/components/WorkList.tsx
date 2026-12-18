@@ -25,7 +25,10 @@ export function WorkList({ items }: Props) {
             <img
               src={item.image}
               alt=""
+              width={28}
+              height={28}
               loading="lazy"
+              decoding="async"
               className="shrink-0 h-7 w-7 object-contain rounded"
             />
             <div className="flex-1 min-w-0">
