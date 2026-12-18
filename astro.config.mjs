@@ -11,6 +11,6 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  site: "https://sabujghosh.com",
+  site: "https://sabujghosh.in",
   integrations: [react(), sitemap()],
 })
