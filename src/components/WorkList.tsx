@@ -24,8 +24,11 @@ export function WorkList({ items }: Props) {
           <div className="flex items-center gap-3">
             <img
               src={item.image}
-              alt={item.title}
+              alt={`${item.title} logo`}
+              width={28}
+              height={28}
               loading="lazy"
+              decoding="async"
               className="shrink-0 h-7 w-7 object-contain rounded"
             />
             <div className="flex-1 min-w-0">
