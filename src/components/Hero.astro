@@ -1,6 +1,9 @@
 ---
 import { EmployerLink } from './EmployerLink';
+import { getImage } from 'astro:assets';
 import houseOfEdtechLogo from '@/assets/logos/houseofedtech-logo.png';
+
+const employerLogo = await getImage({ src: houseOfEdtechLogo, width: 48, height: 48, format: 'webp' });
 ---
 
 <section class="pt-28 pb-10 md:pt-32 md:pb-14">
@@ -16,12 +19,13 @@ import houseOfEdtechLogo from '@/assets/logos/houseofedtech-logo.png';
       <em class="italic opacity-55" style="font-family: var(--font-serif);">Ghosh</em>
     </h1>
     <p class="mt-6 text-[17px] md:text-lg text-muted-foreground leading-[1.65]">
+      I build fast, polished web and mobile apps with React, React Native and Next.js.
       Currently working as a Software Engineer at{' '}
       <EmployerLink
         client:load
         title="House of EdTech"
         href="https://houseofedtech.in"
-        image={houseOfEdtechLogo.src}
+        image={employerLogo.src}
       />
       .
     </p>

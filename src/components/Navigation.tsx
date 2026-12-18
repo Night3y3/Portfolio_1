@@ -1,3 +1,4 @@
+import { profiles } from '@/lib/site';
 import { FaEnvelope, FaGithub, FaLinkedin, FaXTwitter } from 'react-icons/fa6';
 
 export function Navigation() {
@@ -19,27 +20,27 @@ export function Navigation() {
             <FaEnvelope className="h-[16px] w-[16px]" />
           </a>
           <a
-            href="https://x.com/sabujghosh21"
+            href={profiles.x}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="me noopener noreferrer"
             className="inline-flex items-center justify-center h-9 w-9 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-all duration-200"
             aria-label="X"
           >
             <FaXTwitter className="h-[16px] w-[16px]" />
           </a>
           <a
-            href="https://github.com/Night3y3"
+            href={profiles.github}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="me noopener noreferrer"
             className="inline-flex items-center justify-center h-9 w-9 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-all duration-200"
             aria-label="GitHub"
           >
             <FaGithub className="h-[16px] w-[16px]" />
           </a>
           <a
-            href="https://www.linkedin.com/in/sabujghosh/"
+            href={profiles.linkedin}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="me noopener noreferrer"
             className="inline-flex items-center justify-center h-9 w-9 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-all duration-200"
             aria-label="LinkedIn"
           >
